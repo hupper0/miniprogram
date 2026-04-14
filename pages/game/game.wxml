@@ -1,0 +1,209 @@
+<navigation-bar title="{{gameTitle}}" color="white" background="#e53935" back="{{true}}"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y>
+  <view class="page">
+
+    <!-- 统计栏 -->
+    <view class="stats-bar">
+      <view class="stat-item">
+        <text class="stat-label">得分</text>
+        <text class="stat-value red">{{score}}</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-label">步数</text>
+        <text class="stat-value">{{moves}}</text>
+      </view>
+    </view>
+
+    <!-- ── 凑20 ── -->
+    <block wx:if="{{gameId === 'game20'}}">
+      <view class="tip-banner"><text class="tip-text">找两数之和为 20 的格子消除它们</text></view>
+      <view class="grid-wrap">
+        <view class="grid-row" wx:for="{{grid}}" wx:for-item="row" wx:for-index="r" wx:key="r">
+          <view
+            class="cell {{item.removed ? 'removed' : ''}} {{(selected && selected.r === r && selected.c === c) ? 'selected' : ''}}"
+            wx:for="{{row}}" wx:for-index="c" wx:key="c"
+            style="background:{{item.color}};"
+            bindtap="onCellTap" data-r="{{r}}" data-c="{{c}}"
+          ><text class="cell-num">{{item.removed ? '' : item.num}}</text></view>
+        </view>
+      </view>
+      <view class="action-bar">
+        <view class="btn hint-btn" bindtap="onHint">💡 提示</view>
+        <view class="btn reset-btn" bindtap="onReset">🔄 重开</view>
+      </view>
+    </block>
+
+    <!-- ── 数数训练 ── -->
+    <block wx:if="{{gameId === 'count'}}">
+      <view class="tip-banner"><text class="tip-text">数一数有多少个圆点？</text></view>
+      <view class="count-progress">
+        <text class="progress-text">第 {{dotCurrent}} / {{dotTotal}} 题</text>
+        <text class="progress-score">得分: {{score}}</text>
+      </view>
+      <view class="difficulty-selector" wx:if="{{!gameOver && dotCurrent === 1 && dotCorrect === null}}">
+        <text class="diff-label">选择难度：</text>
+        <view class="diff-btns">
+          <view class="diff-btn {{dotDifficulty === 'easy' ? 'active' : ''}}" bindtap="onDifficultySelect" data-diff="easy">简单</view>
+          <view class="diff-btn {{dotDifficulty === 'medium' ? 'active' : ''}}" bindtap="onDifficultySelect" data-diff="medium">中等</view>
+          <view class="diff-btn {{dotDifficulty === 'hard' ? 'active' : ''}}" bindtap="onDifficultySelect" data-diff="hard">困难</view>
+        </view>
+      </view>
+      <view class="count-dots-wrap" wx:if="{{dotCorrect === null || dotShowResult}}">
+        <view class="dots-grid">
+          <view class="dot-item" wx:for="{{dots}}" wx:key="index"><text class="dot-circle">●</text></view>
+        </view>
+      </view>
+      <view class="option-grid">
+        <view
+          class="option-btn {{dotSelected === item ? (dotCorrect ? 'correct' : 'wrong') : ''}}"
+          wx:for="{{dotOptions}}" wx:key="index"
+          bindtap="onDotSelect" data-val="{{item}}"
+        >{{item}}</view>
+      </view>
+      <view class="result-hint" wx:if="{{dotCorrect !== null}}">
+        <text class="{{dotCorrect ? 'green' : 'red'}}">{{dotCorrect ? '✅ 正确！太棒了！' : '❌ 答错了！'}}</text>
+        <view class="next-btns">
+          <view class="btn retry-btn" bindtap="onDotRetry" wx:if="{{!dotCorrect}}">🔄 重试</view>
+          <view class="btn next-btn" bindtap="onDotNext">
+            {{dotCurrent >= dotTotal ? '🎉 查看成绩' : '下一题 ➡️'}}
+          </view>
+        </view>
+      </view>
+      <view class="game-over-panel" wx:if="{{gameOver && dotCorrect !== null}}">
+        <text class="over-title">🎉 训练完成！</text>
+        <view class="over-stats">
+          <text class="over-stat">正确: {{dotCorrectCount}} / {{dotTotal}}</text>
+          <text class="over-stat">得分: {{score}}</text>
+        </view>
+        <view class="btn reset-btn" bindtap="onReset">🔄 再来一轮</view>
+      </view>
+    </block>
+
+    <!-- ── 比大小 ── -->
+    <block wx:if="{{gameId === 'compare'}}">
+      <view class="tip-banner"><text class="tip-text">哪个数字更大？</text></view>
+      <view class="compare-nums">
+        <view class="compare-num">{{compareA}}</view>
+        <text class="compare-vs">VS</text>
+        <view class="compare-num">{{compareB}}</view>
+      </view>
+      <view class="option-grid three-col">
+        <view
+          class="option-btn compare-btn {{compAnswer === 'gt' ? (compCorrect ? 'correct' : 'wrong') : ''}}"
+          bindtap="onCompareSelect" data-choice="gt"
+        >大于</view>
+        <view
+          class="option-btn compare-btn {{compAnswer === 'eq' ? (compCorrect ? 'correct' : 'wrong') : ''}}"
+          bindtap="onCompareSelect" data-choice="eq"
+        >等于</view>
+        <view
+          class="option-btn compare-btn {{compAnswer === 'lt' ? (compCorrect ? 'correct' : 'wrong') : ''}}"
+          bindtap="onCompareSelect" data-choice="lt"
+        >小于</view>
+      </view>
+      <view class="result-hint" wx:if="{{compCorrect !== null}}">
+        <text class="{{compCorrect ? 'green' : 'red'}}">{{compCorrect ? '✅ 正确！' : '❌ 答错了！'}}</text>
+      </view>
+    </block>
+
+    <!-- ── 图形识别 ── -->
+    <block wx:if="{{gameId === 'shape'}}">
+      <view class="tip-banner"><text class="tip-text">这是什么图形？</text></view>
+      <view class="shape-display">
+        <text class="shape-big">{{shapeItem.emoji}}</text>
+      </view>
+      <view class="option-grid">
+        <view
+          class="option-btn {{shapeSelected === item ? (shapeCorrect ? 'correct' : 'wrong') : ''}}"
+          wx:for="{{shapeOptions}}" wx:key="index"
+          bindtap="onShapeSelect" data-val="{{item}}"
+        >{{item}}</view>
+      </view>
+      <view class="result-hint" wx:if="{{shapeCorrect !== null}}">
+        <text class="{{shapeCorrect ? 'green' : 'red'}}">{{shapeCorrect ? '✅ 正确！' : '❌ 答错了！'}}</text>
+      </view>
+    </block>
+
+    <!-- ── 找规律 ── -->
+    <block wx:if="{{gameId === 'pattern'}}">
+      <view class="tip-banner"><text class="tip-text">找规律，? 应该填什么？</text></view>
+      <view class="pattern-seq">
+        <text class="pattern-num" wx:for="{{patternItem.seq}}" wx:key="index">{{item}}</text>
+      </view>
+      <view class="option-grid">
+        <view
+          class="option-btn {{patternSelected === item ? (patternCorrect ? 'correct' : 'wrong') : ''}}"
+          wx:for="{{patternOptions}}" wx:key="index"
+          bindtap="onPatternSelect" data-val="{{item}}"
+        >{{item}}</view>
+      </view>
+      <view class="result-hint" wx:if="{{patternCorrect !== null}}">
+        <text class="{{patternCorrect ? 'green' : 'red'}}">{{patternCorrect ? '✅ 正确！' : '❌ 答错了！'}}</text>
+      </view>
+    </block>
+
+    <!-- ── 正方体数块 ── -->
+    <block wx:if="{{gameId === 'cube'}}">
+      <view class="tip-banner"><text class="tip-text">数一数一共有多少个小方块？</text></view>
+      <view class="cube-3d">
+        <view class="cube-layer" wx:for="{{cubeTemplate.layout}}" wx:for-item="row" wx:key="index">
+          <view class="cube-block" wx:for="{{row}}" wx:key="cindex"></view>
+        </view>
+      </view>
+      <view class="option-grid">
+        <view class="option-btn" wx:for="{{[cubeTemplate.blocks - 2, cubeTemplate.blocks, cubeTemplate.blocks + 1, cubeTemplate.blocks + 3]}}" wx:key="index" bindtap="onCubeSelect" data-val="{{item}}">{{item}}</view>
+      </view>
+    </block>
+
+    <!-- ── 对称图形 ── -->
+    <block wx:if="{{gameId === 'symmetry'}}">
+      <view class="tip-banner"><text class="tip-text">这个图形沿什么方向对折能完全重合？</text></view>
+      <view class="symmetry-display">
+        <text class="symmetry-shape">{{symmetryShape}}</text>
+      </view>
+      <view class="option-grid two-col">
+        <view
+          class="option-btn {{symmetryAnswer === 'vertical' ? (symmetryCorrect ? 'correct' : 'wrong') : ''}}"
+          bindtap="onSymmetrySelect" data-val="vertical"
+        >垂直对称</view>
+        <view
+          class="option-btn {{symmetryAnswer === 'horizontal' ? (symmetryCorrect ? 'correct' : 'wrong') : ''}}"
+          bindtap="onSymmetrySelect" data-val="horizontal"
+        >水平对称</view>
+      </view>
+      <view class="result-hint" wx:if="{{symmetryCorrect !== null}}">
+        <text class="{{symmetryCorrect ? 'green' : 'red'}}">{{symmetryCorrect ? '✅ 正确！' : '❌ 答错了！'}}</text>
+      </view>
+    </block>
+
+    <!-- ── 折纸展开 ── -->
+    <block wx:if="{{gameId === 'fold'}}">
+      <view class="tip-banner"><text class="tip-text">折叠前会是哪个图案？</text></view>
+      <view class="fold-display">
+        <view class="fold-fanned">
+          <text class="fold-symbol" wx:for="{{foldTemplate.unfolded}}" wx:key="index">{{item}}</text>
+        </view>
+      </view>
+      <view class="option-grid two-col">
+        <view
+          class="option-btn"
+          wx:for="{{foldTemplate.unfolded}}"
+          wx:key="index"
+          bindtap="onFoldSelect"
+          data-val="{{index}}"
+        >选项 {{index + 1}}</view>
+      </view>
+      <view class="result-hint" wx:if="{{foldCorrect !== null}}">
+        <text class="{{foldCorrect ? 'green' : 'red'}}">{{foldCorrect ? '✅ 正确！' : '❌ 答错了！'}}</text>
+      </view>
+    </block>
+
+    <!-- 底部操作 -->
+    <view class="action-bar bottom-action" wx:if="{{gameOver}}">
+      <view class="btn reset-btn" bindtap="onNext">🔄 再来一题</view>
+      <view class="btn back-btn" bindtap="onBack">🏠 返回主页</view>
+    </view>
+
+  </view>
+</scroll-view>

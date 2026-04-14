@@ -1,0 +1,66 @@
+<navigation-bar title="凑20游戏" back="{{false}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y>
+  <view class="page">
+
+    <!-- 统计栏 -->
+    <view class="stats-bar">
+      <view class="stat-item">
+        <text class="stat-label">得分</text>
+        <text class="stat-value red">{{score}}</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-label">步数</text>
+        <text class="stat-value">{{moves}}</text>
+      </view>
+    </view>
+
+    <!-- 目标提示 -->
+    <view class="tip-banner">
+      <text class="tip-text">找两数之和为 20 的格子消除它们</text>
+    </view>
+
+    <!-- 游戏格子 -->
+    <view class="grid-wrap">
+      <view
+        class="grid-row"
+        wx:for="{{grid}}"
+        wx:for-item="row"
+        wx:for-index="r"
+        wx:key="r"
+      >
+        <view
+          class="cell {{item.removed ? 'removed' : ''}} {{(selected && selected.r === r && selected.c === c) ? 'selected' : ''}}"
+          wx:for="{{row}}"
+          wx:for-index="c"
+          wx:key="c"
+          style="background:{{item.color}};"
+          bindtap="onCellTap"
+          data-r="{{r}}"
+          data-c="{{c}}"
+        >
+          <text class="cell-num">{{item.removed ? '' : item.num}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-bar">
+      <view class="btn hint-btn" bindtap="onHint">提示</view>
+      <view class="btn reset-btn" bindtap="onReset">重开</view>
+    </view>
+
+    <!-- 胜利弹窗 -->
+    <view class="win-overlay" wx:if="{{win}}">
+      <view class="win-card">
+        <text class="win-icon">🎉</text>
+        <text class="win-title">恭喜通关！</text>
+        <text class="win-score">得分：{{score}}</text>
+        <text class="win-moves">用了 {{moves}} 步</text>
+        <view class="win-btn" bindtap="onReset">再来一局</view>
+      </view>
+    </view>
+
+  </view>
+</scroll-view>
+<tabbar current="3"></tabbar>

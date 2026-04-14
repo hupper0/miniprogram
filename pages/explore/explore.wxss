@@ -1,0 +1,132 @@
+/* pages/explore/explore.wxss */
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background: #F3F4F6;
+}
+
+.scrollarea {
+  flex: 1;
+  min-height: 0;
+  overflow-y: hidden;
+}
+
+.page {
+  padding: 16rpx 12rpx calc(108rpx + env(safe-area-inset-bottom)) 12rpx;
+}
+
+/* ── 区块标题 ── */
+.section-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-tag {
+  background: #2E7D32;
+  color: #fff;
+  font-size: 20rpx;
+  font-weight: 700;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  margin-right: 12rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1F2937;
+}
+
+/* ── 亮点游戏 2×2 网格 ── */
+.featured-grid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: 2rpx;
+}
+
+.featured-card {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.featured-card.left {
+  padding-right: 0;
+}
+
+.featured-card.right {
+  padding-left: 0;
+}
+
+.featured-icon-area {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 游戏图标图片 */
+.game-icon-img {
+  width: 340rpx;
+  height: 340rpx;
+}
+
+/* 游戏名称 */
+.featured-name {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1F2937;
+  margin-bottom: 4rpx;
+}
+
+.featured-tag {
+  font-size: 20rpx;
+  color: #9CA3AF;
+}
+
+/* ── 模块专训 2×2 网格 ── */
+.module-grid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: 0;
+}
+
+.module-card {
+  width: calc(50% - 1rpx);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 0;
+  box-sizing: border-box;
+}
+
+.module-card.left {
+  padding-right: 0;
+}
+
+.module-card.right {
+  padding-left: 0;
+}
+
+.module-icon-area {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.module-img {
+  width: 360rpx;
+  height: auto;
+}

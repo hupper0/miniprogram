@@ -1,0 +1,39 @@
+<navigation-bar title="待办" back="{{false}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y>
+  <view class="page">
+    <view class="add-bar">
+      <input
+        class="add-input"
+        placeholder="添加新的待办..."
+        placeholder-class="add-placeholder"
+        value="{{inputValue}}"
+        bindinput="onInput"
+        bindconfirm="onAdd"
+      />
+      <view class="add-btn" bindtap="onAdd">添加</view>
+    </view>
+
+    <view class="todo-list" wx:if="{{todos.length > 0}}">
+      <view
+        class="todo-item {{item.done ? 'done' : ''}}"
+        wx:for="{{todos}}"
+        wx:key="id"
+      >
+        <view class="todo-check" bindtap="onToggle" data-id="{{item.id}}">
+          <view class="check-circle {{item.done ? 'checked' : ''}}">
+            <text wx:if="{{item.done}}">✓</text>
+          </view>
+        </view>
+        <text class="todo-text">{{item.text}}</text>
+        <text class="todo-delete" bindtap="onDelete" data-id="{{item.id}}">×</text>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:else>
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">暂无待办</text>
+      <text class="empty-hint">添加你的第一条待办事项</text>
+    </view>
+  </view>
+</scroll-view>
+<tabbar current="1"></tabbar>

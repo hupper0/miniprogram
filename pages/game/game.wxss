@@ -1,0 +1,482 @@
+/* pages/game/game.wxss */
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background: #f7f8fa;
+}
+
+.scrollarea {
+  flex: 1;
+  min-height: 0;
+  overflow-y: hidden;
+}
+
+.page {
+  padding: 24rpx 24rpx 60rpx;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+/* ── 统计栏 ── */
+.stats-bar {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx 40rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.stat-label { font-size: 24rpx; color: #999; }
+
+.stat-value {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+.stat-value.red { color: #e53935; }
+
+.stat-divider {
+  width: 1rpx;
+  height: 60rpx;
+  background: #eee;
+}
+
+/* ── 提示横幅 ── */
+.tip-banner {
+  background: rgba(229, 57, 53, 0.08);
+  border-radius: 12rpx;
+  padding: 14rpx 24rpx;
+  margin-bottom: 24rpx;
+  text-align: center;
+}
+
+.tip-text {
+  font-size: 26rpx;
+  color: #e53935;
+  font-weight: 500;
+}
+
+/* ── 凑20格子 ── */
+.grid-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 20rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.08);
+  margin-bottom: 24rpx;
+}
+
+.grid-row {
+  display: flex;
+  gap: 10rpx;
+}
+
+.cell {
+  flex: 1;
+  aspect-ratio: 1;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.cell.removed {
+  background: #f0f0f0 !important;
+  opacity: 0.3;
+}
+
+.cell.selected {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 4rpx #fff, 0 0 0 8rpx #222;
+  z-index: 2;
+}
+
+.cell-num {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.2);
+}
+
+/* ── 通用操作按钮 ── */
+.action-bar {
+  display: flex;
+  gap: 20rpx;
+}
+
+.action-bar.bottom-action {
+  margin-top: 32rpx;
+}
+
+.btn {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.hint-btn {
+  background: #fff;
+  color: #e53935;
+  border: 2rpx solid #e53935;
+}
+
+.reset-btn {
+  background: #e53935;
+  color: #fff;
+  box-shadow: 0 8rpx 24rpx rgba(229, 57, 53, 0.3);
+}
+
+.back-btn {
+  background: #fff;
+  color: #666;
+  border: 2rpx solid #ddd;
+}
+
+/* ── 选项按钮 ── */
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16rpx;
+  margin-top: 24rpx;
+}
+
+.option-grid.three-col {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.option-grid.two-col {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.option-btn {
+  height: 100rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #333;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+  transition: all 0.2s;
+}
+
+.option-btn:active {
+  transform: scale(0.96);
+  opacity: 0.8;
+}
+
+.option-btn.correct {
+  background: #4CAF50;
+  color: #fff;
+  box-shadow: 0 4rpx 16rpx rgba(76, 175, 80, 0.3);
+}
+
+.option-btn.wrong {
+  background: #e53935;
+  color: #fff;
+  box-shadow: 0 4rpx 16rpx rgba(229, 57, 53, 0.3);
+}
+
+.compare-btn {
+  font-size: 28rpx;
+  height: 120rpx;
+}
+
+/* ── 结果提示 ── */
+.result-hint {
+  text-align: center;
+  margin-top: 20rpx;
+  font-size: 28rpx;
+  padding: 12rpx;
+}
+
+.result-hint .green { color: #4CAF50; font-weight: 600; }
+.result-hint .red { color: #e53935; font-weight: 600; }
+
+/* ── 数数训练 ── */
+.count-dots-wrap {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06);
+}
+
+.dots-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16rpx;
+}
+
+.dot-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dot-circle {
+  font-size: 44rpx;
+  color: #1e88e5;
+  line-height: 1;
+}
+
+/* ── 数数训练进度 ── */
+.count-progress {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 16rpx 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06);
+}
+
+.progress-text {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 600;
+}
+
+.progress-score {
+  font-size: 28rpx;
+  color: #e53935;
+  font-weight: 700;
+}
+
+/* ── 难度选择 ── */
+.difficulty-selector {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  background: #f0f4ff;
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+  margin-bottom: 16rpx;
+}
+
+.diff-label {
+  font-size: 26rpx;
+  color: #666;
+  font-weight: 500;
+}
+
+.diff-btns {
+  display: flex;
+  gap: 12rpx;
+}
+
+.diff-btn {
+  padding: 10rpx 24rpx;
+  border-radius: 24rpx;
+  font-size: 24rpx;
+  background: #fff;
+  color: #666;
+  border: 2rpx solid #ddd;
+}
+
+.diff-btn.active {
+  background: #e53935;
+  color: #fff;
+  border-color: #e53935;
+}
+
+/* ── 下一题按钮 ── */
+.next-btns {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 20rpx;
+}
+
+.btn.retry-btn {
+  background: #fff;
+  color: #666;
+  border: 2rpx solid #ddd;
+  height: 80rpx;
+  font-size: 28rpx;
+}
+
+.btn.next-btn {
+  flex: 1;
+  background: #4CAF50;
+  color: #fff;
+  height: 80rpx;
+  font-size: 28rpx;
+}
+
+/* ── 游戏结束面板 ── */
+.game-over-panel {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx 32rpx;
+  margin-top: 24rpx;
+  text-align: center;
+  box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.08);
+}
+
+.over-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #e53935;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.over-stats {
+  display: flex;
+  justify-content: center;
+  gap: 40rpx;
+  margin-bottom: 24rpx;
+}
+
+.over-stat {
+  font-size: 32rpx;
+  color: #333;
+  font-weight: 600;
+}
+
+/* ── 比大小 ── */
+.compare-nums {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 48rpx 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06);
+}
+
+.compare-num {
+  font-size: 80rpx;
+  font-weight: 800;
+  color: #e53935;
+  min-width: 160rpx;
+  text-align: center;
+}
+
+.compare-vs {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #999;
+}
+
+/* ── 图形识别 ── */
+.shape-display {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 60rpx;
+  margin-bottom: 16rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06);
+}
+
+.shape-big {
+  font-size: 120rpx;
+}
+
+/* ── 找规律 ── */
+.pattern-seq {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx 24rpx;
+  margin-bottom: 16rpx;
+  display: flex;
+  justify-content: center;
+  gap: 20rpx;
+  flex-wrap: wrap;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06);
+}
+
+.pattern-num {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #333;
+  min-width: 60rpx;
+  text-align: center;
+}
+
+/* ── 正方体数块 ── */
+.cube-3d {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  margin-bottom: 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06);
+}
+
+.cube-layer {
+  display: flex;
+  gap: 8rpx;
+}
+
+.cube-block {
+  width: 60rpx;
+  height: 60rpx;
+  background: linear-gradient(135deg, #90CAF9, #1565C0);
+  border-radius: 8rpx;
+  box-shadow: 0 4rpx 0 #0D47A1, inset 0 0 0 2rpx rgba(255,255,255,0.3);
+}
+
+/* ── 对称图形 ── */
+.symmetry-display {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 60rpx;
+  margin-bottom: 16rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06);
+}
+
+.symmetry-shape {
+  font-size: 120rpx;
+}
+
+/* ── 折纸展开 ── */
+.fold-display {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06);
+}
+
+.fold-fanned {
+  display: flex;
+  justify-content: center;
+  gap: 24rpx;
+  flex-wrap: wrap;
+}
+
+.fold-symbol {
+  font-size: 80rpx;
+}

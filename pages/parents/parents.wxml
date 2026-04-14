@@ -1,0 +1,86 @@
+<navigation-bar title="家长驿站" back="{{false}}" color="white" background="#E65100"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y>
+  <view class="page">
+
+    <!-- 能力雷达图 -->
+    <view class="radar-card">
+      <text class="card-title">🧠 孩子能力雷达图</text>
+      <view class="radar-wrap">
+        <view class="radar-canvas">
+          <view
+            class="radar-label"
+            wx:for="{{radarLabels}}"
+            wx:key="index"
+            style="left:{{item.lx}}%;top:{{item.ly}}%;transform:translate(-50%,-50%);"
+          >{{item.text}}</view>
+          <view class="radar-grid">
+            <view class="grid-circle" wx:for="{{3}}" wx:key="index"></view>
+          </view>
+          <view class="radar-area">
+            <view
+              class="radar-point"
+              wx:for="{{radarPoints}}"
+              wx:key="index"
+              style="left:{{item.x}}%;top:{{item.y}}%;"
+            ></view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 成长报告 -->
+    <view class="section-header">
+      <text class="section-title">📊 思维成长报告</text>
+    </view>
+    <view class="growth-list">
+      <view
+        class="growth-item"
+        wx:for="{{growthTips}}"
+        wx:key="index"
+        style="border-left: 6rpx solid {{item.color}};"
+      >
+        <view class="growth-header">
+          <text class="growth-icon">{{item.icon}}</text>
+          <text class="growth-label">{{item.label}}</text>
+        </view>
+        <text class="growth-tip">{{item.tip}}</text>
+      </view>
+    </view>
+
+    <!-- 鼓励语记录 -->
+    <view class="section-header" wx:if="{{encouragements.length > 0}}">
+      <text class="section-title">🎉 完成游戏鼓励语</text>
+    </view>
+    <view class="encourage-list" wx:if="{{encouragements.length > 0}}">
+      <view
+        class="encourage-item"
+        wx:for="{{encouragements}}"
+        wx:key="index"
+      >
+        <text class="encourage-text">{{item.text}}</text>
+        <text class="encourage-date">{{item.date}}</text>
+      </view>
+    </view>
+
+    <!-- 排行榜 -->
+    <view class="rank-card">
+      <view class="rank-header">
+        <text class="rank-title">🏆 总排行榜</text>
+        <text class="share-btn" bindtap="onShare">分享</text>
+      </view>
+      <view
+        class="rank-item {{item.self ? 'self' : ''}}"
+        wx:for="{{leaderboard}}"
+        wx:key="index"
+      >
+        <view class="rank-left">
+          <text class="rank-medal">{{item.rank === 1 ? '🥇' : item.rank === 2 ? '🥈' : item.rank === 3 ? '🥉' : item.rank}}</text>
+          <text class="rank-name">{{item.name}}</text>
+        </view>
+        <text class="rank-score">{{item.score}} 分</text>
+      </view>
+    </view>
+
+  </view>
+</scroll-view>
+<tabbar current="2"></tabbar>

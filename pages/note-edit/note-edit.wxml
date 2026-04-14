@@ -1,0 +1,49 @@
+<!-- pages/note-edit/note-edit.wxml -->
+<navigation-bar title="{{isEditing ? '编辑笔记' : '新建笔记'}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y>
+  <view class="page">
+    <view class="form-group">
+      <input
+        class="title-input"
+        placeholder="标题"
+        placeholder-class="title-placeholder"
+        value="{{title}}"
+        bindinput="onTitleInput"
+        maxlength="50"
+      />
+    </view>
+
+    <view class="form-group">
+      <textarea
+        class="content-input"
+        placeholder="写点什么..."
+        placeholder-class="content-placeholder"
+        value="{{content}}"
+        bindinput="onContentInput"
+        maxlength="2000"
+      ></textarea>
+    </view>
+
+    <view class="form-group">
+      <view class="color-section">
+        <view class="section-label">选择颜色</view>
+        <radio-group class="color-group" bindchange="onColorChange">
+          <label
+            class="color-item color-{{opt.value}} {{opt.checked ? 'checked' : ''}}"
+            wx:for="{{colorOptions}}"
+            wx:key="value"
+          >
+            <radio value="{{opt.value}}" checked="{{opt.checked}}" hidden />
+            <view class="color-dot"></view>
+            <text class="color-label">{{opt.label}}</text>
+          </label>
+        </radio-group>
+      </view>
+    </view>
+  </view>
+</scroll-view>
+
+<view class="bottom-bar">
+  <view class="save-btn" bindtap="onSave">保存</view>
+  <view class="delete-btn" wx:if="{{isEditing}}" bindtap="onDelete">删除</view>
+</view>

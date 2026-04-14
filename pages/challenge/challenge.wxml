@@ -1,0 +1,80 @@
+<navigation-bar title="闯关挑战" back="{{false}}" color="white" background="#6A1B9A"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y>
+  <view class="page">
+
+    <!-- 连续打卡 -->
+    <view class="streak-card">
+      <view class="streak-left">
+        <text class="streak-day">第 {{streak}} 天</text>
+        <view class="streak-dots">
+          <view
+            class="dot {{index < streak ? 'filled' : ''}}"
+            wx:for="{{7}}"
+            wx:key="index"
+          ></view>
+        </view>
+      </view>
+      <view class="streak-right">
+        <text class="streak-hint" wx:if="{{7 - streak > 0}}">再完成 {{7 - streak}} 天解锁新皮肤 🐳</text>
+        <text class="streak-hint unlocked" wx:else>🎉 已解锁「深海主题」！</text>
+      </view>
+    </view>
+
+    <!-- 电子宠物 -->
+    <view class="pet-card">
+      <view class="pet-avatar">
+        <text class="pet-icon">🦊</text>
+        <view class="pet-level">Lv.{{petLevel}}</view>
+      </view>
+      <view class="pet-info">
+        <text class="pet-name">小探险家</text>
+        <view class="pet-progress-bar">
+          <view class="pet-progress-fill" style="width:{{petExp % 100}}%;"></view>
+        </view>
+        <text class="pet-progress-text">{{petExp % 100}}/100 经验</text>
+      </view>
+      <view class="pet-challenge">
+        <text class="pet-challenge-label">闯关进度</text>
+        <text class="pet-challenge-num">{{totalGames}} 次</text>
+      </view>
+    </view>
+
+    <!-- 今日挑战 -->
+    <view class="section-header">
+      <text class="section-title">🎯 今日挑战</text>
+    </view>
+    <view class="task-list">
+      <view
+        class="task-item {{item.done >= item.target ? 'done' : ''}}"
+        wx:for="{{todayTasks}}"
+        wx:key="index"
+      >
+        <view class="task-icon-wrap">
+          <text class="task-icon">{{item.icon}}</text>
+          <view class="task-check" wx:if="{{item.done >= item.target}}">✓</view>
+        </view>
+        <view class="task-info">
+          <text class="task-label">{{item.label}}</text>
+          <view class="task-progress-bar">
+            <view class="task-progress-fill" style="width:{{item.progress}}%;"></view>
+          </view>
+        </view>
+        <text class="task-badge {{item.done >= item.target ? 'done' : 'pending'}}">
+          {{item.done >= item.target ? '已完成' : item.done + '/' + item.target}}
+        </text>
+      </view>
+    </view>
+
+    <!-- 鼓励语 -->
+    <view class="encourage-card" wx:if="{{streak > 0}}">
+      <text class="encourage-text">🌈 {{getEncouragement()}}</text>
+    </view>
+
+    <!-- 开始挑战按钮 -->
+    <view class="start-btn" bindtap="goGame">
+      <text>🎮 开始挑战</text>
+    </view>
+
+  </view>
+</scroll-view>
+<tabbar current="1"></tabbar>

@@ -1,0 +1,74 @@
+<navigation-bar title="我的" back="{{false}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y>
+  <view class="page">
+
+    <view class="profile-card" bindtap="onLogin">
+      <view class="avatar-wrap">
+        <text class="avatar-icon" wx:if="{{!isLoggedIn}}">👤</text>
+        <image class="avatar-img" wx:else src="{{userInfo.avatar}}" mode="aspectFill" />
+      </view>
+      <view class="user-info">
+        <text class="nickname">{{userInfo.nickname}}</text>
+        <text class="desc">{{userInfo.desc}}</text>
+      </view>
+    </view>
+
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-num">{{stats.notes}}</text>
+        <text class="stat-label">笔记</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-num">{{stats.todos}}</text>
+        <text class="stat-label">待办</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-num">{{gameRecords.length}}</text>
+        <text class="stat-label">游戏</text>
+      </view>
+    </view>
+
+    <!-- 游戏记录 -->
+    <view class="record-section" wx:if="{{gameRecords.length > 0}}">
+      <view class="record-header">
+        <text class="section-title">游戏记录</text>
+        <text class="clear-btn" bindtap="onClearRecords">清空</text>
+      </view>
+      <view class="record-list">
+        <view
+          class="record-item"
+          wx:for="{{gameRecords}}"
+          wx:key="index"
+        >
+          <view class="record-info">
+            <text class="record-score">{{item.score}} 分</text>
+            <text class="record-moves">用了 {{item.moves}} 步</text>
+          </view>
+          <view class="record-right">
+            <text class="record-date">{{item.date}}</text>
+            <text class="record-delete" bindtap="onDeleteRecord" data-index="{{index}}">×</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 菜单 -->
+    <view class="menu-list">
+      <view
+        class="menu-item"
+        wx:for="{{menus}}"
+        wx:key="value"
+        bindtap="onMenuTap"
+        data-value="{{item.value}}"
+      >
+        <text class="menu-icon">{{item.icon}}</text>
+        <text class="menu-label">{{item.label}}</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+
+  </view>
+</scroll-view>
+<tabbar current="3"></tabbar>

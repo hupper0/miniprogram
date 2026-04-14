@@ -1,0 +1,57 @@
+<navigation-bar title="探险森林" back="{{false}}" color="white" background="#2E7D32"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y>
+  <view class="page">
+
+    <!-- 亮点游戏 -->
+    <view class="section-header">
+      <text class="section-tag">推荐</text>
+      <text class="section-title">亮点游戏</text>
+    </view>
+    <view class="featured-grid">
+      <!-- 凑20挑战 -->
+      <view class="featured-card left" bindtap="goGame" data-id="{{featured[0].id}}">
+        <view class="featured-icon-area">
+          <image class="game-icon-img" src="/assets/game_icons/game20.png" mode="aspectFit"></image>
+        </view>
+      </view>
+      <!-- 正方形数块 -->
+      <view class="featured-card right" bindtap="goGame" data-id="{{featured[1].id}}">
+        <view class="featured-icon-area">
+          <image class="game-icon-img" src="/assets/game_icons/cube.png" mode="aspectFit"></image>
+        </view>
+      </view>
+      <!-- 数数训练 -->
+      <view class="featured-card left" bindtap="goGame" data-id="{{featured[2].id}}">
+        <view class="featured-icon-area">
+          <image class="game-icon-img" src="/assets/game_icons/count.png" mode="aspectFit"></image>
+        </view>
+      </view>
+      <!-- 找规律 -->
+      <view class="featured-card right" bindtap="goGame" data-id="{{featured[3].id}}">
+        <view class="featured-icon-area">
+          <image class="game-icon-img" src="/assets/game_icons/pattern.png" mode="aspectFit"></image>
+        </view>
+      </view>
+    </view>
+
+    <!-- 模块专区 -->
+    <view class="section-header">
+      <text class="section-title">模块专区</text>
+    </view>
+    <view class="module-grid">
+      <view
+        class="module-card {{index % 2 === 0 ? 'left' : 'right'}}"
+        wx:for="{{modules}}"
+        wx:key="id"
+        bindtap="onModuleTap"
+        data-id="{{item.id}}"
+      >
+        <view class="module-icon-area">
+          <image class="module-img" src="{{item.icon}}" mode="widthFix"></image>
+        </view>
+      </view>
+    </view>
+
+  </view>
+</scroll-view>
+<tabbar current="0"></tabbar>

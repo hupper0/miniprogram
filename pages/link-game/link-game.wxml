@@ -1,0 +1,142 @@
+<!-- pages/link-game/link-game.wxml -->
+<navigation-bar title="凑20" color="white" background="#e53935" back="{{true}}"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y>
+<view class="container">
+
+  <view class="start-screen" wx:if="{{gameState === 'start'}}">
+    <view class="start-bg">
+      <view class="title-area">
+        <text class="main-title">凑数消消乐</text>
+        <text class="sub-title">找出加起来等于目标数的两格！</text>
+      </view>
+      <view class="math-deco">
+        <text class="deco-num">1</text>
+        <text class="deco-op">+</text>
+        <text class="deco-num">9</text>
+        <text class="deco-eq">=</text>
+        <text class="deco-target">10</text>
+      </view>
+      <view class="level-select">
+        <text class="level-hint">选择难度：</text>
+        <view class="level-btns">
+          <view class="level-btn {{selectedLevel===0?'active':''}}" bindtap="selectLevel" data-level="0">
+            <text class="level-icon">🌱</text>
+            <text class="level-name">凑10</text>
+            <text class="level-desc">4x4 格</text>
+            <text class="level-range">数字 1~9</text>
+          </view>
+          <view class="level-btn {{selectedLevel===1?'active':''}}" bindtap="selectLevel" data-level="1">
+            <text class="level-icon">🌟</text>
+            <text class="level-name">凑20</text>
+            <text class="level-desc">4x6 格</text>
+            <text class="level-range">数字 1~19</text>
+          </view>
+          <view class="level-btn {{selectedLevel===2?'active':''}}" bindtap="selectLevel" data-level="2">
+            <text class="level-icon">🚀</text>
+            <text class="level-name">凑100</text>
+            <text class="level-desc">6x6 格</text>
+            <text class="level-range">数字 1~99</text>
+          </view>
+        </view>
+      </view>
+      <view class="start-btn" bindtap="startGame">
+        <text class="start-text">开始游戏 🎮</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="game-screen" wx:if="{{gameState === 'playing'}}">
+    <view class="top-bar">
+      <view class="back-btn" bindtap="backToStart">
+        <text>← 返回</text>
+      </view>
+      <view class="target-badge">
+        <text class="target-label">目标</text>
+        <text class="target-value">{{target}}</text>
+      </view>
+      <view class="score-area">
+        <text class="score-label">⭐ 得分</text>
+        <text class="score-value">{{score}}</text>
+      </view>
+      <view class="remain-area">
+        <text class="remain-label">剩余</text>
+        <text class="remain-value">{{remain}}</text>
+      </view>
+    </view>
+
+    <view class="progress-bar-bg">
+      <view class="progress-bar-fill" style="width:{{progressWidth}}%"></view>
+    </view>
+
+    <view class="hint-area" wx:if="{{hintText}}">
+      <text class="hint-text">{{hintText}}</text>
+    </view>
+
+    <view class="board-wrapper">
+      <view class="board">
+        <view
+          class="row"
+          wx:for="{{displayBoard}}"
+          wx:for-item="row"
+          wx:key="index"
+          wx:for-index="ri"
+        >
+          <view
+            wx:for="{{row}}"
+            wx:for-item="cell"
+            wx:key="index"
+            wx:for-index="ci"
+            class="cell {{cell.isEmpty ? 'empty' : ''}} {{cell.selected ? 'selected' : ''}} {{cell.matched ? 'matched' : ''}}"
+            bindtap="onCellTap"
+            data-row="{{cell.row}}"
+            data-col="{{cell.col}}"
+          >
+            <text class="cell-num" wx:if="{{!cell.isEmpty}}">{{cell.num}}</text>
+          </view>
+        </view>
+      </view>
+
+      <canvas
+        type="2d"
+        id="lineCanvas"
+        class="line-canvas"
+        style="width:{{canvasWidth}}px;height:{{canvasHeight}}px"
+      ></canvas>
+    </view>
+
+    <view class="bottom-bar">
+      <view class="tool-btn shuffle-btn" bindtap="shuffleBoard">
+        <text class="tool-icon">🔀</text>
+        <text class="tool-label">重排 ({{shuffleLeft}})</text>
+      </view>
+      <view class="tool-btn hint-btn" bindtap="showHint">
+        <text class="tool-icon">💡</text>
+        <text class="tool-label">提示</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="win-screen" wx:if="{{gameState === 'win'}}">
+    <view class="win-content">
+      <text class="win-emoji">🎉</text>
+      <text class="win-title">全部凑齐了！</text>
+      <text class="win-score">得了 {{score}} 分！</text>
+      <view class="stars">
+        <text class="star {{score>=30?'lit':''}}">⭐</text>
+        <text class="star {{score>=60?'lit':''}}">⭐</text>
+        <text class="star {{score>=90?'lit':''}}">⭐</text>
+      </view>
+      <view class="win-formula">
+        <text>你已经是数学小能手了 🧮</text>
+      </view>
+      <view class="win-btn" bindtap="startGame">
+        <text>再玩一次 🎮</text>
+      </view>
+      <view class="win-btn secondary" bindtap="backToStart">
+        <text>换个难度 🌟</text>
+      </view>
+    </view>
+  </view>
+
+</view>
+</scroll-view>

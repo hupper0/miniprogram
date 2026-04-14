@@ -1,0 +1,48 @@
+.tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 108rpx;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: #fff;
+  display: flex;
+  border-top: 1rpx solid #f0f0f0;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.04);
+  z-index: 100;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4rpx;
+  transition: all 0.2s;
+}
+
+.tab-icon {
+  font-size: 40rpx;
+  line-height: 1;
+  transition: transform 0.2s;
+}
+
+.tab-label {
+  font-size: 22rpx;
+  font-weight: 500;
+  color: #999;
+  transition: color 0.2s;
+}
+
+/* Tab 0 森林绿 */
+.tab-0.active .tab-label { color: #2E7D32; }
+.tab-0.active .tab-icon { transform: scale(1.15); }
+
+/* Tab 1 深紫 */
+.tab-1.active .tab-label { color: #6A1B9A; }
+.tab-1.active .tab-icon { transform: scale(1.15); }
+
+/* Tab 2 暖橙 */
+.tab-2.active .tab-label { color: #E65100; }
+.tab-2.active .tab-icon { transform: scale(1.15); }

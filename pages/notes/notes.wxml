@@ -1,0 +1,84 @@
+<navigation-bar title="首页" back="{{false}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y>
+  <view class="page">
+
+    <!-- 日期标题 -->
+    <view class="date-banner">
+      <text class="date-text">{{today}}</text>
+    </view>
+
+    <!-- 待办输入 -->
+    <view class="add-bar">
+      <input
+        class="add-input"
+        placeholder="添加今日待办..."
+        placeholder-class="add-placeholder"
+        value="{{inputValue}}"
+        bindinput="onInput"
+        bindconfirm="onAddTodo"
+      />
+      <view class="add-btn" bindtap="onAddTodo">添加</view>
+    </view>
+
+    <!-- 待办列表 -->
+    <view class="section-header" wx:if="{{todos.length > 0}}">
+      <text class="section-title">待办</text>
+      <text class="section-count">{{todos.length}} 项</text>
+    </view>
+    <view class="todo-list" wx:if="{{todos.length > 0}}">
+      <view
+        class="todo-item {{item.done ? 'done' : ''}}"
+        wx:for="{{todos}}"
+        wx:key="id"
+      >
+        <view class="todo-check" bindtap="onToggleTodo" data-id="{{item.id}}">
+          <view class="check-circle {{item.done ? 'checked' : ''}}">
+            <text wx:if="{{item.done}}">✓</text>
+          </view>
+        </view>
+        <text class="todo-text">{{item.text}}</text>
+        <text class="todo-delete" bindtap="onDeleteTodo" data-id="{{item.id}}">×</text>
+      </view>
+    </view>
+
+    <!-- 分割线 -->
+    <view class="section-divider" wx:if="{{todos.length > 0 && notes.length > 0}}">
+      <text class="divider-line"></text>
+      <text class="divider-text">笔记</text>
+      <text class="divider-line"></text>
+    </view>
+
+    <!-- 笔记列表 -->
+    <view class="section-header" wx:if="{{notes.length > 0}}">
+      <text class="section-title">笔记</text>
+      <text class="section-count">{{notes.length}} 条</text>
+    </view>
+    <view class="notes-list" wx:if="{{notes.length > 0}}">
+      <view
+        class="note-card {{item.color}}"
+        wx:for="{{notes}}"
+        wx:key="id"
+        bindtap="onNoteTap"
+        data-id="{{item.id}}"
+      >
+        <view class="note-title">{{item.title}}</view>
+        <view class="note-content">{{item.content}}</view>
+        <view class="note-footer">
+          <text class="note-time">{{item.time}}</text>
+          <text class="delete-btn" catchtap="onDeleteNote" data-id="{{item.id}}">删除</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{todos.length === 0 && notes.length === 0}}">
+      <text class="empty-icon">📝</text>
+      <text class="empty-text">暂无内容</text>
+      <text class="empty-hint">添加待办或笔记开始记录</text>
+    </view>
+
+  </view>
+</scroll-view>
+
+<view class="add-btn-fixed" bindtap="onAddNote">+</view>
+
+<tabbar current="0"></tabbar>
